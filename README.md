@@ -10,10 +10,11 @@ This repository holds the results of a mathematics research project, some of it 
 - For κ = 2 the exact value is 2 when n = 5 or 6, and 3 for every n ≥ 7.
 - One color is never enough when n ≥ 2κ + 1, so every such Kneser graph needs at least 2.
 
-The one-color proofs are in `1-Colorability Results/`. The table of values and the SAT method are in `RESULTS CFON Colorings of Kneser Graphs.pdf`.
+The one-color proofs are in `1-Colorability Results/`. The explicit 2-colorings of K(5,2) and K(6,2), with hand-checkable verifications and the perfect-matching (partitioning) method behind the K(6,2) coloring, are in `2-Colorability Results/`. The table of values and the SAT method are in `RESULTS CFON Colorings of Kneser Graphs.pdf`.
 #| Folder | Contents |
 | --- | --- |
 | `1-Colorability Results/` | LaTeX source and PDFs of the proof that one color never suffices |
+| `2-Colorability Results/` | LaTeX source and PDF of the 2-colorings of K(5,2) and K(6,2) and the partitioning method, plus the hand-found K(5,2) coloring as JSON |
 | `cfon-code-and-certificates/code/` | SAT encoding, solver scripts and the coloring checker |
 | `cfon-code-and-certificates/certificates/` | Saved colorings, plus CNF formulas and DRAT proofs for the cases with no valid coloring |
 

@@ -1,0 +1,301 @@
+% ---------------------------------------------------------------------------
+% Explicit CFON* 2-colorings of K(5,2) and K(6,2), and the perfect-matching
+% (partitioning) method that gives the K(6,2) coloring.
+% ---------------------------------------------------------------------------
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+\definecolor{cred}{HTML}{C0392B}
+\definecolor{cblue}{HTML}{2364AA}
+\definecolor{cgray}{HTML}{9AA0A6}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\chion}{\chi^{*}_{ON}}
+
+\title{CFON$^{*}$ 2-colorings of $K(5,2)$ and $K(6,2)$:\\[2pt]
+       two counterexamples and the partitioning method}
+\author{Shrey Shah}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{Definitions and the conjecture}
+
+\begin{definition}
+For $n\ge 2\kappa+1$, the \emph{Kneser graph} $K(n,\kappa)$ has as vertices the
+$\kappa$-element subsets of $[n]=\{1,\dots,n\}$, with two vertices adjacent
+exactly when the subsets are disjoint.
+\end{definition}
+
+\begin{definition}
+A \emph{CFON$^{*}$ coloring} of a graph $G$ with $k$ colors assigns to some
+vertices a color from $\{1,\dots,k\}$ and leaves the rest uncolored, so that
+every vertex $v$ has a color that appears on \emph{exactly one} vertex of its
+open neighborhood $N(v)$. The least such $k$ is $\chion(G)$.
+\end{definition}
+
+For $K(n,2)$ this condition reads: for every pair $X\subseteq[n]$, there is a
+color $c$ such that exactly one pair of color $c$ is disjoint from $X$.
+
+\begin{conjecture}[Bhyravarapu, Hartmann, Hoang, Kalyanasundaram, Reddy,
+arXiv:2105.08693, Section~8]
+$\chion(K(n,\kappa))=\kappa+1$ for all $n\ge 2\kappa+1$.
+\end{conjecture}
+
+At $\kappa=2$ the conjecture predicts $\chion(K(5,2))=\chion(K(6,2))=3$.
+
+\section{Results}
+
+\begin{theorem}\label{thm:main}
+$\chion(K(5,2))=2$ and $\chion(K(6,2))=2$. In particular, the conjecture is
+false at $(n,\kappa)=(5,2)$ and $(6,2)$.
+\end{theorem}
+
+The upper bounds come from the explicit colorings in Sections~\ref{sec:k52}
+and~\ref{sec:k62}. The lower bound $\chion\ge 2$ holds for every Kneser graph
+$K(n,\kappa)$ with $n\ge 2\kappa+1$: a 1-coloring would be an efficient open
+dominating set, and none exists. The full proof is in
+\texttt{1-Colorability Results/\allowbreak one-color-general.pdf} in this repository.
+
+\section{$K(5,2)$, the Petersen graph}\label{sec:k52}
+
+\begin{center}
+\begin{tabular}{ll}
+Color \textcolor{cred}{1}: & $\{1,3\},\ \{2,5\},\ \{3,4\}$ \\
+Color \textcolor{cblue}{2}: & $\{1,4\},\ \{3,5\}$ \\
+Uncolored: & $\{1,2\},\ \{1,5\},\ \{2,3\},\ \{2,4\},\ \{4,5\}$
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.55,
+  v/.style={circle,draw=black,line width=0.6pt,minimum size=9mm,inner sep=0pt,font=\small},
+  r/.style={v,fill=cred!80,text=white},
+  b/.style={v,fill=cblue!85,text=white},
+  u/.style={v,fill=white}]
+  % outer 5-cycle: 12-34-15-23-45 ; inner pentagram
+  \foreach \name/\lab/\sty [count=\i] in {o1/12/u,o2/34/r,o3/15/u,o4/23/u,o5/45/u}
+    \node[\sty] (\name) at ({90-72*(\i-1)}:1.9) {\lab};
+  \foreach \name/\lab/\sty [count=\i] in {i1/35/b,i2/25/r,i3/24/u,i4/14/b,i5/13/r}
+    \node[\sty] (\name) at ({90-72*(\i-1)}:0.95) {\lab};
+  \foreach \a/\b in {o1/o2,o2/o3,o3/o4,o4/o5,o5/o1,
+                     o1/i1,o2/i2,o3/i3,o4/i4,o5/i5,
+                     i1/i3,i3/i5,i5/i2,i2/i4,i4/i1}
+    \draw[line width=0.6pt] (\a) -- (\b);
+\end{tikzpicture}
+\end{center}
+
+Each row of the table below lists a vertex $X$, its own color, the number of
+color-1 and color-2 pairs disjoint from $X$, and the colors that occur exactly
+once in $N(X)$.
+
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+Vertex $X$ & Own color & \# color-1 nbrs & \# color-2 nbrs & Unique color(s) \\
+\midrule
+$\{1,2\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{1,3\}$ & \textcolor{cred}{1} & 1 & 0 & \textcolor{cred}{1} \\
+$\{1,4\}$ & \textcolor{cblue}{2} & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{1,5\}$ & -- & 1 & 0 & \textcolor{cred}{1} \\
+$\{2,3\}$ & -- & 0 & 1 & \textcolor{cblue}{2} \\
+$\{2,4\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{2,5\}$ & \textcolor{cred}{1} & 2 & 1 & \textcolor{cblue}{2} \\
+$\{3,4\}$ & \textcolor{cred}{1} & 1 & 0 & \textcolor{cred}{1} \\
+$\{3,5\}$ & \textcolor{cblue}{2} & 0 & 1 & \textcolor{cblue}{2} \\
+$\{4,5\}$ & -- & 1 & 0 & \textcolor{cred}{1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every row has at least one unique color, so this is a valid CFON$^{*}$
+2-coloring and $\chion(K(5,2))\le 2$.
+
+\begin{remark}
+The method of Section~\ref{sec:k62} cannot be used here: $5$ is odd, so $[5]$
+has no partition into pairs. The coloring above was found by hand and is saved as
+\texttt{2-Colorability Results/\allowbreak K5\_2\_2colors\_hand.json}. (The
+certificate \texttt{K5\_2\_2colors.json} in this repository stores a different
+valid 2-coloring, found by the SAT solver.)
+\end{remark}
+
+\section{$K(6,2)$ and the partitioning method}\label{sec:k62}
+
+\subsection{The key lemma}
+
+A \emph{perfect matching} of $[6]$ is a partition of $[6]$ into three
+pairs. Its three pairs are pairwise disjoint, so in $K(6,2)$ they form a
+triangle.
+
+\begin{lemma}\label{lem:matching}
+Let $P$ be a perfect matching of $[6]$ and let $X$ be a pair in $[6]$. Then the
+number of pairs of $P$ disjoint from $X$ is
+\[
+  \bigl|\{A\in P: A\cap X=\varnothing\}\bigr| =
+  \begin{cases} 2 & \text{if } X\in P,\\ 1 & \text{if } X\notin P.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Write $X=\{a,b\}$. Because $P$ partitions $[6]$, the element $a$ lies in exactly
+one pair of $P$, and so does $b$.
+
+If $X\in P$, then $a$ and $b$ lie in the same pair, namely $X$ itself. That pair
+meets $X$, and the other two pairs of $P$ contain neither $a$ nor $b$, so they
+are disjoint from $X$. The count is $2$.
+
+If $X\notin P$, then $a$ and $b$ lie in two different pairs of $P$. Those two
+pairs each meet $X$. The third pair of $P$ contains neither $a$ nor $b$, so it
+is disjoint from $X$. The count is $1$.
+\end{proof}
+
+\subsection{The coloring}
+
+\begin{theorem}\label{thm:method}
+Let $P_1$ and $P_2$ be two perfect matchings of $[6]$ with no pair in common.
+Color the three pairs of $P_1$ with color~1, the three pairs of $P_2$ with
+color~2, and leave the other nine pairs uncolored. This is a CFON$^{*}$
+2-coloring of $K(6,2)$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be any vertex. Since $P_1$ and $P_2$ share no pair, $X$ belongs to at
+most one of them.
+\begin{itemize}
+  \item If $X\notin P_1$, then by Lemma~\ref{lem:matching} exactly one color-1
+        pair is disjoint from $X$, so color~1 is unique in $N(X)$.
+  \item If $X\in P_1$, then $X\notin P_2$, and by Lemma~\ref{lem:matching}
+        exactly one color-2 pair is disjoint from $X$, so color~2 is unique in
+        $N(X)$.
+\end{itemize}
+In every case $X$ sees some color exactly once.
+\end{proof}
+
+In the graph $K(6,2)$, the coloring is two vertex-disjoint triangles, one in
+each color.
+
+\subsection{An explicit instance}
+
+The fifteen pairs of $[6]$ split into five perfect matchings (a
+\emph{1-factorization} of the complete graph $K_6$):
+\[
+\begin{array}{lll}
+M_1 = \{\{1,4\},\{2,6\},\{3,5\}\} & & M_3 = \{\{1,5\},\{2,3\},\{4,6\}\}\\[2pt]
+M_2 = \{\{1,6\},\{2,5\},\{3,4\}\} & & M_4 = \{\{1,2\},\{3,6\},\{4,5\}\}\\[2pt]
+ & & M_5 = \{\{1,3\},\{2,4\},\{5,6\}\}
+\end{array}
+\]
+Any two of them can serve as $P_1$ and $P_2$. Taking $P_1=M_1$ and $P_2=M_2$
+gives
+
+\begin{center}
+\begin{tabular}{ll}
+Color \textcolor{cred}{1}: & $\{1,4\},\ \{2,6\},\ \{3,5\}$ \\
+Color \textcolor{cblue}{2}: & $\{1,6\},\ \{2,5\},\ \{3,4\}$ \\
+Uncolored: & the other nine pairs
+\end{tabular}
+\end{center}
+
+which is the coloring saved in this repository's certificates folder as \texttt{K6\_2\_2colors.json}.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25,
+  p/.style={circle,draw=black,fill=white,line width=0.6pt,minimum size=7mm,inner sep=0pt,font=\small}]
+  % ground set [6] on a hexagon; edges = pairs
+  \foreach \i in {1,...,6} \node[p] (g\i) at ({90-60*(\i-1)}:1.6) {\i};
+  \foreach \a/\b in {1/2,1/3,1/5,2/3,2/4,3/6,4/5,4/6,5/6}
+    \draw[cgray,line width=0.5pt] (g\a) -- (g\b);
+  \foreach \a/\b in {1/4,2/6,3/5}
+    \draw[cred,line width=2.2pt] (g\a) -- (g\b);
+  \foreach \a/\b in {1/6,2/5,3/4}
+    \draw[cblue,line width=2.2pt,dashed] (g\a) -- (g\b);
+  \node[align=left,anchor=west,font=\small] at (2.3,0.4)
+    {\textcolor{cred}{\rule[0.5ex]{6mm}{2pt}} color 1 $=M_1$};
+  \node[align=left,anchor=west,font=\small] at (2.3,-0.1)
+    {\textcolor{cblue}{\textbf{- - -}} color 2 $=M_2$};
+  \node[align=left,anchor=west,font=\small] at (2.3,-0.6)
+    {\textcolor{cgray}{\rule[0.5ex]{6mm}{0.5pt}} uncolored};
+\end{tikzpicture}
+
+\small Each segment joining $i$ and $j$ is the vertex $\{i,j\}$ of $K(6,2)$.
+\end{center}
+
+\subsection{Check by table}
+
+The proof of Theorem~\ref{thm:method} already covers every vertex, but the
+table confirms the counts in Lemma~\ref{lem:matching} directly: every colored
+vertex sees its own color twice and the other color once, and every uncolored
+vertex sees each color once.
+
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+Vertex $X$ & Own color & \# color-1 nbrs & \# color-2 nbrs & Unique color(s) \\
+\midrule
+$\{1,2\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{1,3\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{1,4\}$ & \textcolor{cred}{1} & 2 & 1 & \textcolor{cblue}{2} \\
+$\{1,5\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{1,6\}$ & \textcolor{cblue}{2} & 1 & 2 & \textcolor{cred}{1} \\
+$\{2,3\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{2,4\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{2,5\}$ & \textcolor{cblue}{2} & 1 & 2 & \textcolor{cred}{1} \\
+$\{2,6\}$ & \textcolor{cred}{1} & 2 & 1 & \textcolor{cblue}{2} \\
+$\{3,4\}$ & \textcolor{cblue}{2} & 1 & 2 & \textcolor{cred}{1} \\
+$\{3,5\}$ & \textcolor{cred}{1} & 2 & 1 & \textcolor{cblue}{2} \\
+$\{3,6\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{4,5\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{4,6\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+$\{5,6\}$ & -- & 1 & 1 & \textcolor{cred}{1}, \textcolor{cblue}{2} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hence $\chion(K(6,2))\le 2$, which with the lower bound proves
+Theorem~\ref{thm:main}.
+
+\subsection{Why the method is specific to $n=6$}
+
+\begin{remark}
+For even $n=2m$, the argument of Lemma~\ref{lem:matching} shows that a pair
+$X\notin P$ is disjoint from $m-2$ pairs of a perfect matching $P$ of $[n]$. This
+equals $1$ only when $m=3$, that is, $n=6$. For $n=8$, say, each uncolored
+vertex would see each color twice, so the coloring fails. This matches the
+computer results in this repository: $\chion(K(n,2))=3$ for every $n\ge 7$
+($n=7,8,9$ by SAT with checked DRAT proofs, $n\ge 10$ by Lemma~37 of
+Bhyravarapu et al.). So for $\kappa=2$ the conjecture fails exactly at $n=5$
+and $n=6$.
+\end{remark}
+
+\section*{Reproducing the checks}
+
+Both colorings can be re-checked with the repository's independent checker,
+which rebuilds $K(n,\kappa)$ from the definition:
+\begin{verbatim}
+python cfon-code-and-certificates/code/verify.py --table \
+    "2-Colorability Results/K5_2_2colors_hand.json" \
+    cfon-code-and-certificates/certificates/colorings/K6_2_2colors.json
+\end{verbatim}
+
+\section*{Reference}
+
+S.~Bhyravarapu, T.~A.~Hartmann, H.~P.~Hoang, S.~Kalyanasundaram, I.~V.~Reddy.
+\emph{Conflict-Free Coloring: Graphs of Bounded Clique-Width and Intersection
+Graphs.} \href{https://arxiv.org/abs/2105.08693}{arXiv:2105.08693}.
+
+\end{document}
